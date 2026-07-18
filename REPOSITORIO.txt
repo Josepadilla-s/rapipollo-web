@@ -1,0 +1,20 @@
+Enlace del repositorio remoto (GitHub)
+========================================
+
+[PENDIENTE] - Reemplazar esta línea por la URL de tu repositorio en GitHub
+              una vez lo hayas creado y subido el código, por ejemplo:
+              https://github.com/tu-usuario/rapipollo-web
+
+Pasos para publicarlo (ejecutar dentro de la carpeta del proyecto):
+
+1. Crear un repositorio vacío en GitHub llamado "rapipollo-web"
+   (sin README, sin .gitignore, sin licencia, para evitar conflictos).
+
+2. En la terminal, dentro de esta carpeta, ejecutar:
+
+   git remote add origin https://github.com/TU-USUARIO/rapipollo-web.git
+   git branch -M main
+   git push -u origin main
+
+3. Copiar la URL del repositorio y reemplazar la línea [PENDIENTE] de este
+   archivo antes de comprimir la carpeta para la entrega.

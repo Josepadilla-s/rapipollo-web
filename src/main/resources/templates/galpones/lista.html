@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+    Vista: listado de galpones.
+    Muestra la tabla de galpones registrados, permite buscar por
+    nombre y ofrece los enlaces para crear, editar y eliminar.
+    Autor: Jose David Padilla Sierra
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RAPIPOLLO - Galpones</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<header>
+    <h1>RAPIPOLLO - Gestion de Galpones</h1>
+</header>
+
+<main>
+    <div class="card">
+        <!-- Barra de busqueda por nombre -->
+        <form class="search-bar" th:action="@{/galpones}" method="get">
+            <input type="text" name="buscar" th:value="${buscar}" placeholder="Buscar galpon por nombre..."/>
+            <button class="btn btn-primary" type="submit">Buscar</button>
+        </form>
+
+        <a class="btn btn-primary" th:href="@{/galpones/nuevo}">+ Nuevo galpon</a>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Capacidad</th>
+                    <th>Ubicacion</th>
+                    <th>Estado</th>
+                    <th>Fecha registro</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Iteracion sobre la lista de galpones enviada por el controlador -->
+                <tr th:each="galpon : ${galpones}">
+                    <td th:text="${galpon.id}">1</td>
+                    <td th:text="${galpon.nombre}">Galpon A</td>
+                    <td th:text="${galpon.capacidad}">500</td>
+                    <td th:text="${galpon.ubicacion}">Zona norte</td>
+                    <td th:text="${galpon.estado}">ACTIVO</td>
+                    <td th:text="${galpon.fechaRegistro}">2026-01-01</td>
+                    <td>
+                        <a class="btn btn-edit" th:href="@{/galpones/editar/{id}(id=${galpon.id})}">Editar</a>
+                        <a class="btn btn-delete" th:href="@{/galpones/eliminar/{id}(id=${galpon.id})}"
+                           onclick="return confirm('¿Seguro que desea eliminar este galpon?');">Eliminar</a>
+                    </td>
+                </tr>
+                <!-- Mensaje mostrado cuando no hay galpones registrados -->
+                <tr th:if="${#lists.isEmpty(galpones)}">
+                    <td colspan="7">No hay galpones registrados.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+</body>
+</html>

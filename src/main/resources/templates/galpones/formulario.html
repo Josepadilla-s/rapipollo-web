@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+    Vista: formulario de registro/edicion de un galpon.
+    El mismo formulario se reutiliza para crear (galpon.id es nulo)
+    y para editar (galpon.id trae valor), gracias al binding con
+    th:object sobre el atributo "galpon" enviado por el controlador.
+    Autor: Jose David Padilla Sierra
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RAPIPOLLO - Formulario de galpon</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<header>
+    <h1>RAPIPOLLO - Gestion de Galpones</h1>
+</header>
+
+<main>
+    <div class="card">
+        <h2 th:text="${galpon.id} != null ? 'Editar galpon' : 'Nuevo galpon'">Formulario</h2>
+
+        <form th:action="@{/galpones/guardar}" th:object="${galpon}" method="post">
+            <!-- Campo oculto con el id, necesario para diferenciar creacion de edicion -->
+            <input type="hidden" th:field="*{id}"/>
+
+            <div class="form-group">
+                <label for="nombre">Nombre del galpon</label>
+                <input type="text" id="nombre" th:field="*{nombre}"/>
+                <span class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="capacidad">Capacidad (numero de aves)</label>
+                <input type="number" id="capacidad" th:field="*{capacidad}"/>
+                <span class="error" th:if="${#fields.hasErrors('capacidad')}" th:errors="*{capacidad}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="ubicacion">Ubicacion</label>
+                <input type="text" id="ubicacion" th:field="*{ubicacion}"/>
+                <span class="error" th:if="${#fields.hasErrors('ubicacion')}" th:errors="*{ubicacion}"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="estado">Estado</label>
+                <select id="estado" th:field="*{estado}">
+                    <option value="ACTIVO">ACTIVO</option>
+                    <option value="INACTIVO">INACTIVO</option>
+                    <option value="MANTENIMIENTO">MANTENIMIENTO</option>
+                </select>
+                <span class="error" th:if="${#fields.hasErrors('estado')}" th:errors="*{estado}"></span>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Guardar</button>
+            <a class="btn" th:href="@{/galpones}">Cancelar</a>
+        </form>
+    </div>
+</main>
+
+</body>
+</html>
